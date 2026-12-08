@@ -300,39 +300,35 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 10) {
             // Vehicle row
             HStack(spacing: 8) {
-                Image(systemName: "car.fill")
+                Image(systemName: selectedVehicleType == .car ? "car.fill" : "truck.box.fill")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(selectedVehicleType == .largeCar ? Color.blue : Color.secondary)
                     .frame(width: 20)
 
-                segmentedPicker(
-                    options: [
-                        (icon: "car.fill", label: lang.t(nb: "Liten bil", en: "Car"), isSelected: selectedVehicleType == .car, action: { selectedVehicleType = .car }),
-                        (icon: "van.fill", label: lang.t(nb: "Stor bil", en: "Large vehicle"), isSelected: selectedVehicleType == .largeCar, action: { selectedVehicleType = .largeCar })
-                    ]
-                )
+                segmentedPicker(options: [
+                    (icon: "car.fill",        label: lang.t(nb: "Personbil", en: "Personal car"), isSelected: selectedVehicleType == .car,      tint: .blue, action: { selectedVehicleType = .car }),
+                    (icon: "truck.box.fill",  label: lang.t(nb: "Varebil",   en: "Van"),           isSelected: selectedVehicleType == .largeCar, tint: .blue, action: { selectedVehicleType = .largeCar })
+                ])
             }
             .padding(.horizontal, 16)
 
             // Fuel row
             HStack(spacing: 8) {
-                Image(systemName: "fuelpump.fill")
+                Image(systemName: selectedFuelType == .electric ? "bolt.fill" : "fuelpump.fill")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(selectedFuelType == .electric ? Color.green : Color.secondary)
                     .frame(width: 20)
 
-                segmentedPicker(
-                    options: [
-                        (icon: "bolt.fill", label: lang.t(nb: "Elbil", en: "Electric"), isSelected: selectedFuelType == .electric, action: { selectedFuelType = .electric }),
-                        (icon: "fuelpump.fill", label: "Bensin/Diesel", isSelected: selectedFuelType == .gas, action: { selectedFuelType = .gas })
-                    ]
-                )
+                segmentedPicker(options: [
+                    (icon: "bolt.fill",     label: lang.t(nb: "Elbil", en: "Electric"), isSelected: selectedFuelType == .electric, tint: .green,   action: { selectedFuelType = .electric }),
+                    (icon: "fuelpump.fill", label: "Bensin/Diesel",                     isSelected: selectedFuelType == .gas,      tint: .brown, action: { selectedFuelType = .gas })
+                ])
             }
             .padding(.horizontal, 16)
         }
     }
 
-    private func segmentedPicker(options: [(icon: String, label: String, isSelected: Bool, action: () -> Void)]) -> some View {
+    private func segmentedPicker(options: [(icon: String, label: String, isSelected: Bool, tint: Color, action: () -> Void)]) -> some View {
         HStack(spacing: 2) {
             ForEach(options.indices, id: \.self) { i in
                 let opt = options[i]
@@ -340,13 +336,14 @@ struct CalculatorView: View {
                     HStack(spacing: 5) {
                         Image(systemName: opt.icon)
                             .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(opt.isSelected ? opt.tint : .secondary)
                         Text(opt.label)
                             .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(opt.isSelected ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
                     .background(opt.isSelected ? Color(.systemBackground) : Color.clear)
-                    .foregroundStyle(opt.isSelected ? .primary : .secondary)
                     .clipShape(RoundedRectangle(cornerRadius: 7))
                     .shadow(color: opt.isSelected ? Color.black.opacity(0.08) : Color.clear, radius: 2, x: 0, y: 1)
                 }
@@ -371,15 +368,13 @@ struct CalculatorView: View {
             VStack(spacing: 0) {
                 // Vehicle segmented row
                 HStack(spacing: 12) {
-                    Image(systemName: "car.fill")
-                        .foregroundStyle(.secondary)
+                    Image(systemName: selectedVehicleType == .car ? "car.fill" : "truck.box.fill")
+                        .foregroundStyle(selectedVehicleType == .largeCar ? Color.blue : Color.blue)
                         .frame(width: 24)
-                    segmentedPicker(
-                        options: [
-                            (icon: "car.fill", label: lang.t(nb: "Liten bil", en: "Car"), isSelected: selectedVehicleType == .car, action: { selectedVehicleType = .car }),
-                            (icon: "van.fill", label: lang.t(nb: "Stor bil", en: "Large vehicle"), isSelected: selectedVehicleType == .largeCar, action: { selectedVehicleType = .largeCar })
-                        ]
-                    )
+                    segmentedPicker(options: [
+                        (icon: "car.fill",       label: lang.t(nb: "Personbil", en: "Personal car"), isSelected: selectedVehicleType == .car,      tint: .blue, action: { selectedVehicleType = .car }),
+                        (icon: "truck.box.fill", label: lang.t(nb: "Varebil",   en: "Van"),           isSelected: selectedVehicleType == .largeCar, tint: .blue, action: { selectedVehicleType = .largeCar })
+                    ])
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -390,15 +385,13 @@ struct CalculatorView: View {
 
                 // Fuel segmented row
                 HStack(spacing: 12) {
-                    Image(systemName: "fuelpump.fill")
-                        .foregroundStyle(.secondary)
+                    Image(systemName: selectedFuelType == .electric ? "bolt.fill" : "fuelpump.fill")
+                        .foregroundStyle(selectedFuelType == .electric ? Color.green : Color.brown)
                         .frame(width: 24)
-                    segmentedPicker(
-                        options: [
-                            (icon: "bolt.fill", label: lang.t(nb: "Elbil", en: "Electric"), isSelected: selectedFuelType == .electric, action: { selectedFuelType = .electric }),
-                            (icon: "fuelpump.fill", label: "Bensin/Diesel", isSelected: selectedFuelType == .gas, action: { selectedFuelType = .gas })
-                        ]
-                    )
+                    segmentedPicker(options: [
+                        (icon: "bolt.fill",     label: lang.t(nb: "Elbil", en: "Electric"), isSelected: selectedFuelType == .electric, tint: .green,   action: { selectedFuelType = .electric }),
+                        (icon: "fuelpump.fill", label: "Bensin/Diesel",                     isSelected: selectedFuelType == .gas,      tint: .brown, action: { selectedFuelType = .gas })
+                    ])
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)

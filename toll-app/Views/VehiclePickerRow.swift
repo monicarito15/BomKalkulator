@@ -64,7 +64,7 @@ struct VehicleSelectionCard: View {
 
     private var vehicleIcon: String {
         guard let vehicle else { return "car.fill" }
-        return vehicle.vehicleType == .largeCar ? "steeringwheel" : "car.fill"
+        return vehicle.vehicleType == .largeCar ? "truck.box.fill" : "car.fill"
     }
 
     private func nameAndReg(_ vehicle: UserVehicle) -> String {
@@ -116,7 +116,7 @@ struct VehiclePickerSheet: View {
                                     RoundedRectangle(cornerRadius: 8)
                                         .fill(Color.blue.opacity(0.12))
                                         .frame(width: 40, height: 40)
-                                    Image(systemName: vehicle.vehicleType == .largeCar ? "steeringwheel" : "car.fill")
+                                    Image(systemName: vehicle.vehicleType == .largeCar ? "truck.box.fill" : "car.fill")
                                         .foregroundStyle(.blue)
                                         .font(.system(size: 17))
                                 }
@@ -188,7 +188,7 @@ struct VehiclePickerSheet: View {
 
     private func tollClassFull(_ vehicleType: VehicleType) -> String {
         vehicleType == .car
-            ? lang.t(nb: "Takstgruppe 1 — Personbil ≤ 3 500 kg", en: "Toll class 1 — Car ≤ 3,500 kg")
-            : lang.t(nb: "Takstgruppe 2 — Tungbil > 3 500 kg", en: "Toll class 2 — Heavy vehicle > 3,500 kg")
+            ? lang.t(nb: "Takstgruppe 1 — Personbil ≤ 3 500 kg", en: "Toll class 1 — Personal car ≤ 3,500 kg")
+            : lang.t(nb: "Takstgruppe 2 — Varebil > 3 500 kg", en: "Toll class 2 — Van > 3,500 kg")
     }
 }

@@ -8,7 +8,6 @@ struct AccountPanel: View {
     @ObservedObject private var lang = LanguageManager.shared
     @AppStorage("driverName") private var driverName: String = ""
     @AppStorage("companyName") private var companyName: String = ""
-    @AppStorage("accountantEmail") private var accountantEmail: String = ""
     @Environment(\.colorScheme) private var colorScheme
 
     private var cardBackground: Color {
@@ -16,9 +15,10 @@ struct AccountPanel: View {
     }
 
     private var avatarInitials: String {
-        let parts = driverName.split(separator: " ").compactMap { $0.first.map { String($0) } }
+        let name = authManager.isSignedIn ? authManager.displayName : driverName
+        let parts = name.split(separator: " ").compactMap { $0.first.map { String($0) } }
         if parts.count >= 2 { return (parts[0] + parts[1]).uppercased() }
-        return String(driverName.prefix(2)).uppercased()
+        return String(name.prefix(2)).uppercased()
     }
 
     var body: some View {
@@ -61,11 +61,14 @@ struct AccountPanel: View {
             }
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(driverName.isEmpty ? lang.t(nb: "Ditt navn", en: "Your name") : driverName)
+                let displayedName = authManager.isSignedIn
+                    ? (authManager.displayName.isEmpty ? lang.t(nb: "Apple-bruker", en: "Apple User") : authManager.displayName)
+                    : (driverName.isEmpty ? lang.t(nb: "Ditt navn", en: "Your name") : driverName)
+                Text(displayedName)
                     .font(.headline)
-                    .foregroundStyle(driverName.isEmpty ? .secondary : .primary)
-                if !accountantEmail.isEmpty {
-                    Text(accountantEmail)
+                    .foregroundStyle((authManager.isSignedIn || !driverName.isEmpty) ? .primary : .secondary)
+                if authManager.isSignedIn && !authManager.userEmail.isEmpty {
+                    Text(authManager.userEmail)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else if !companyName.isEmpty {

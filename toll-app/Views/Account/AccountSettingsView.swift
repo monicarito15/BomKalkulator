@@ -39,14 +39,12 @@ struct AccountSettingsView: View {
 
             Section {
                 Picker(lang.t(nb: "Kjøretøy", en: "Vehicle"), selection: $defaultVehicle) {
-                    ForEach(VehicleType.allCases) { type in
-                        Text(type.rawValue.capitalized).tag(type.rawValue)
-                    }
+                    Text(lang.t(nb: "Personbil", en: "Personal car")).tag(VehicleType.car.rawValue)
+                    Text(lang.t(nb: "Varebil", en: "Van")).tag(VehicleType.largeCar.rawValue)
                 }
                 Picker(lang.t(nb: "Drivstoff", en: "Fuel"), selection: $defaultFuel) {
-                    ForEach(FuelType.allCases) { type in
-                        Text(type.rawValue.capitalized).tag(type.rawValue)
-                    }
+                    Text(lang.t(nb: "Elbil", en: "Electric")).tag(FuelType.electric.rawValue)
+                    Text("Bensin/Diesel").tag(FuelType.gas.rawValue)
                 }
             } header: {
                 Text(lang.t(nb: "STANDARDVERDIER", en: "DEFAULTS"))

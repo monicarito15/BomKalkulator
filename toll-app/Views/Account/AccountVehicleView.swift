@@ -135,7 +135,7 @@ struct AccountVehicleView: View {
             Spacer()
             Text(vehicle.vehicleType == .car
                  ? lang.t(nb: "Personbil", en: "Personal car")
-                 : lang.t(nb: "Stor bil", en: "Large vehicle"))
+                 : lang.t(nb: "Varebil", en: "Van"))
                 .foregroundStyle(vehicle.isPrimary ? Color.blue : Color(.tertiaryLabel))
         }
     }

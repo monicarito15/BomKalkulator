@@ -36,7 +36,7 @@ struct AddVehicleSheet: View {
                 Section {
                     Picker(lang.t(nb: "Type", en: "Type"), selection: $vehicleType) {
                         Text(lang.t(nb: "Personbil", en: "Personal car")).tag(VehicleType.car)
-                        Text(lang.t(nb: "Stor bil", en: "Large vehicle")).tag(VehicleType.largeCar)
+                        Text(lang.t(nb: "Varebil", en: "Van")).tag(VehicleType.largeCar)
                     }
                     Picker(lang.t(nb: "Drivstoff", en: "Fuel"), selection: $fuelType) {
                         Text(lang.t(nb: "Elektrisk", en: "Electric")).tag(FuelType.electric)

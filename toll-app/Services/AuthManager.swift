@@ -47,7 +47,7 @@ final class AuthManager: NSObject, ObservableObject {
         try? modelContext.delete(model: WorkTrip.self)
         try? modelContext.delete(model: UserVehicle.self)
         try? modelContext.save()
-        ["driverName", "companyName", "accountantEmail",
+        ["driverName", "companyName", "organizationNumber", "reportEmail",
          Self.nameKey, Self.emailKey, "activeWorkTrip"]
             .forEach { UserDefaults.standard.removeObject(forKey: $0) }
         signOut()

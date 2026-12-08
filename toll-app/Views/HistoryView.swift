@@ -15,6 +15,7 @@ struct HistoryView: View {
     @State private var filterTo: Date = Date()
     @State private var showPeriodSheet = false
     @State private var showPeriodReport = false
+    @EnvironmentObject private var authManager: AuthManager
     @AppStorage("driverName") private var driverName: String = ""
 
     @Query(sort: \SearchHistoryItem.searchDate, order: .reverse)
@@ -200,7 +201,7 @@ struct HistoryView: View {
                 PeriodReportView(
                     trips: filteredTrips,
                     periodLabel: periodReportLabel,
-                    driverName: driverName,
+                    driverName: authManager.isSignedIn ? authManager.displayName : driverName,
                     company: filteredTrips.first(where: { !$0.company.isEmpty })?.company ?? ""
                 )
             }
@@ -561,5 +562,6 @@ struct VelgPeriodeSheet: View {
         .background(Color(colorScheme == .dark ? .black : .systemGroupedBackground).ignoresSafeArea())
         .presentationDetents([.height(320)])
         .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled()
     }
 }
