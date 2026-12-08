@@ -42,6 +42,7 @@ final class WorkTripViewModel: ObservableObject {
     private var loadedTolls: [Vegobjekt] = []
     private var tollCoordinates: [Int: CLLocationCoordinate2D] = [:]
     private var recentlyPassed: [Int: Date] = [:]
+    private var groupLastCharged: [Int: (index: Int, date: Date)] = [:]
     private var backgroundSession: CLBackgroundActivitySession?
     private var liveActivity: Activity<WorkTripActivityAttributes>?
     private var lastPersistAt: Date = .distantPast
@@ -465,10 +466,36 @@ final class WorkTripViewModel: ObservableObject {
 
             guard let price = toll.price(vehicle: selectedVehicleType, fuel: selectedFuelType, date: now) else { continue }
 
-            let passage = TollPassage(stationName: toll.stationName, price: price, passedAt: now)
+            var effectivePrice = price
+
+            if let gruppe = toll.timesregelGruppe, let regel = toll.timesregel, regel != "Ikke timesregel" {
+                let varighetSeconds = Double(toll.timesregelVarighet * 60)
+                if regel == "Første passering gjelder" {
+                    if let last = groupLastCharged[gruppe], now.timeIntervalSince(last.date) < varighetSeconds {
+                        effectivePrice = 0
+                    } else {
+                        groupLastCharged[gruppe] = (passages.count, now)
+                    }
+                } else if regel == "Dyreste passering gjelder" {
+                    if let last = groupLastCharged[gruppe], now.timeIntervalSince(last.date) < varighetSeconds {
+                        if price > passages[last.index].price {
+                            let oldPrice = passages[last.index].price
+                            passages[last.index].price = 0
+                            totalTollCost -= oldPrice
+                            groupLastCharged[gruppe] = (passages.count, now)
+                        } else {
+                            effectivePrice = 0
+                        }
+                    } else {
+                        groupLastCharged[gruppe] = (passages.count, now)
+                    }
+                }
+            }
+
+            let passage = TollPassage(stationName: toll.stationName, price: effectivePrice, passedAt: now)
             passages.append(passage)
             tollCount += 1
-            totalTollCost += price
+            totalTollCost += effectivePrice
             recentlyPassed[toll.id] = now
             updateLiveActivity(paused: false)
             persistState()
@@ -570,6 +597,7 @@ final class WorkTripViewModel: ObservableObject {
         loadedTolls = []
         tollCoordinates = [:]
         recentlyPassed = [:]
+        groupLastCharged = [:]
         backgroundSession?.invalidate()
         backgroundSession = nil
         liveActivity = nil
