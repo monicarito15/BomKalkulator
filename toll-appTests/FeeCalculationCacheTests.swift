@@ -60,9 +60,9 @@ struct FeeCalculationCacheTests {
     @MainActor @Test func cacheKey_differsByVehicle() {
         let vm = FeeViewModel()
         let date = Date()
-        let carKey  = vm.feeCalculationKey(tollIDs: "123", vehicle: .car, fuel: .gas, date: date)
-        let motoKey = vm.feeCalculationKey(tollIDs: "123", vehicle: .motorcycle, fuel: .gas, date: date)
-        #expect(carKey != motoKey)
+        let carKey      = vm.feeCalculationKey(tollIDs: "123", vehicle: .car, fuel: .gas, date: date)
+        let largeCarKey = vm.feeCalculationKey(tollIDs: "123", vehicle: .largeCar, fuel: .gas, date: date)
+        #expect(carKey != largeCarKey)
     }
 
     @MainActor @Test func cacheKey_roundsTo15MinBuckets() {

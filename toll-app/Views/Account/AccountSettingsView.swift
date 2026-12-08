@@ -4,6 +4,8 @@ import SwiftData
 struct AccountSettingsView: View {
     @ObservedObject private var lang = LanguageManager.shared
     @AppStorage("appAppearance") private var appearance: String = AppAppearance.automatic.rawValue
+    @AppStorage("defaultVehicle") private var defaultVehicle: String = VehicleType.car.rawValue
+    @AppStorage("defaultFuel") private var defaultFuel: String = FuelType.gas.rawValue
     @AppStorage("reportReminder") private var reportReminder: String = "weekly"
     @AppStorage("restAlertInterval") private var restAlertInterval: String = "3"
     @AppStorage("autoResume") private var autoResume: Bool = true
@@ -23,7 +25,7 @@ struct AccountSettingsView: View {
             Section(lang.t(nb: "UTSEENDE", en: "APPEARANCE")) {
                 Picker(lang.t(nb: "Utseende", en: "Appearance"), selection: $appearance) {
                     ForEach(AppAppearance.allCases) { option in
-                        Text(localizedAppearance(option)).tag(option.rawValue)
+                        Label(localizedAppearance(option), systemImage: option.icon).tag(option.rawValue)
                     }
                 }
                 Picker(lang.t(nb: "Språk", en: "Language"), selection: Binding(
@@ -33,6 +35,21 @@ struct AccountSettingsView: View {
                     Text("Norsk 🇳🇴").tag("nb")
                     Text("English 🇬🇧").tag("en")
                 }
+            }
+
+            Section(lang.t(nb: "STANDARDVERDIER", en: "DEFAULTS")) {
+                Picker(lang.t(nb: "Kjøretøy", en: "Vehicle"), selection: $defaultVehicle) {
+                    ForEach(VehicleType.allCases) { type in
+                        Text(type.rawValue.capitalized).tag(type.rawValue)
+                    }
+                }
+                Picker(lang.t(nb: "Drivstoff", en: "Fuel"), selection: $defaultFuel) {
+                    ForEach(FuelType.allCases) { type in
+                        Text(type.rawValue.capitalized).tag(type.rawValue)
+                    }
+                }
+            } footer: {
+                Text(lang.t(nb: "Forhåndsvalgt når du åpner kalkulatoren.", en: "Pre-selected when you open the calculator."))
             }
 
             Section(lang.t(nb: "KJØRETUR", en: "WORK TRIP")) {
