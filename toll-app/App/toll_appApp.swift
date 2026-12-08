@@ -8,6 +8,7 @@ struct toll_appApp: App {
     let modelContainer: ModelContainer
     @StateObject private var purchaseManager = PurchaseManager()
     @StateObject private var appState = AppState()
+    @StateObject private var authManager = AuthManager()
     
     init() {
         let schema = Schema([
@@ -44,6 +45,7 @@ struct toll_appApp: App {
                 .modelContainer(modelContainer)
                 .environmentObject(purchaseManager)
                 .environmentObject(appState)
+                .environmentObject(authManager)
         }
     }
 }

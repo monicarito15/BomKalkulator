@@ -4,6 +4,7 @@ import SwiftData
 struct AccountPanel: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var purchaseManager: PurchaseManager
+    @EnvironmentObject private var authManager: AuthManager
     @ObservedObject private var lang = LanguageManager.shared
     @AppStorage("driverName") private var driverName: String = ""
     @AppStorage("companyName") private var companyName: String = ""
@@ -126,9 +127,9 @@ struct AccountPanel: View {
 
     private var menuList: some View {
         VStack(spacing: 0) {
-            menuRow(icon: "lock.fill", color: .gray,
+            menuRow(icon: "lock.fill", color: authManager.isSignedIn ? .green : .gray,
                     title: lang.t(nb: "Innlogging og sikkerhet", en: "Login & Security")) {
-                AccountPlaceholderView(title: lang.t(nb: "Innlogging og sikkerhet", en: "Login & Security"))
+                AccountLoginView()
             }
 
             Divider().padding(.leading, 52)

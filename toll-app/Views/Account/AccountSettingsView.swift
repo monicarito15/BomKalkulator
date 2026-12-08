@@ -37,7 +37,7 @@ struct AccountSettingsView: View {
                 }
             }
 
-            Section(lang.t(nb: "STANDARDVERDIER", en: "DEFAULTS")) {
+            Section {
                 Picker(lang.t(nb: "Kjøretøy", en: "Vehicle"), selection: $defaultVehicle) {
                     ForEach(VehicleType.allCases) { type in
                         Text(type.rawValue.capitalized).tag(type.rawValue)
@@ -48,6 +48,8 @@ struct AccountSettingsView: View {
                         Text(type.rawValue.capitalized).tag(type.rawValue)
                     }
                 }
+            } header: {
+                Text(lang.t(nb: "STANDARDVERDIER", en: "DEFAULTS"))
             } footer: {
                 Text(lang.t(nb: "Forhåndsvalgt når du åpner kalkulatoren.", en: "Pre-selected when you open the calculator."))
             }
