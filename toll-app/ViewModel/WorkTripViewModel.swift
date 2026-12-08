@@ -52,7 +52,7 @@ final class WorkTripViewModel: ObservableObject {
     private static let tollPassageCooldown: TimeInterval = 60.0  // seconds per station
     private static let autoResumeRequiredSeconds: Int = 10
     private static let autoPauseSpeedThreshold: Double = 1.39   // 5 km/h in m/s
-    private static let autoPauseRequiredSeconds: Double = 600   // 10 minutes
+    private static let autoPauseRequiredSeconds: Double = 300   // 5 minutes
     private static let persistedTripKey = "activeWorkTrip"
 
     // MARK: - Crash recovery state
@@ -240,6 +240,7 @@ final class WorkTripViewModel: ObservableObject {
     }
 
     func resumeTrip() {
+        cancelCountdown()
         if let pause = pauseStartTime {
             totalPausedTime += Date().timeIntervalSince(pause)
         }
@@ -298,6 +299,7 @@ final class WorkTripViewModel: ObservableObject {
     }
 
     private func startTimer() {
+        stopTimer()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             guard let self else { return }
             Task { @MainActor in
@@ -311,7 +313,7 @@ final class WorkTripViewModel: ObservableObject {
                     self.stationaryStartTime = nil
                     self.sendNotification(
                         title: LanguageManager.shared.t(nb: "Kjøretur pauset", en: "Trip paused"),
-                        body: LanguageManager.shared.t(nb: "Ingen bevegelse på 10 min. Åpne appen for å gjenoppta.", en: "No movement for 10 min. Open the app to resume."),
+                        body: LanguageManager.shared.t(nb: "Ingen bevegelse på 5 min. Åpne appen for å gjenoppta.", en: "No movement for 5 min. Open the app to resume."),
                         userInfo: ["action": "openWorkTrip"]
                     )
                     self.pauseTrip()
