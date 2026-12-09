@@ -57,6 +57,9 @@ struct MainTabView: View {
             .onReceive(NotificationCenter.default.publisher(for: .openWorkTripTab)) { _ in
                 selectedTab = 1
             }
+            .onReceive(NotificationCenter.default.publisher(for: .openHistoryTab)) { _ in
+                selectedTab = 3
+            }
 
             if appState.showAccountPanel {
                 Color.black.opacity(0.25)

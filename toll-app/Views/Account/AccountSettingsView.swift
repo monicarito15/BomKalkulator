@@ -54,9 +54,13 @@ struct AccountSettingsView: View {
 
             Section(lang.t(nb: "KJØRETUR", en: "WORK TRIP")) {
                 Picker(lang.t(nb: "Rapportpåminnelse", en: "Report reminder"), selection: $reportReminder) {
+                    Text(lang.t(nb: "Av", en: "Off")).tag("off")
                     Text(lang.t(nb: "Daglig", en: "Daily")).tag("daily")
                     Text(lang.t(nb: "Ukentlig", en: "Weekly")).tag("weekly")
                     Text(lang.t(nb: "Månedlig", en: "Monthly")).tag("monthly")
+                }
+                .onChange(of: reportReminder) { _, newValue in
+                    ReportReminderManager.schedule(interval: newValue)
                 }
                 Picker(lang.t(nb: "Hvilevarsel", en: "Rest alert"), selection: $restAlertInterval) {
                     Text("2 h").tag("2")
@@ -90,5 +94,8 @@ struct AccountSettingsView: View {
         .listStyle(.insetGrouped)
         .navigationTitle(lang.t(nb: "Innstillinger", en: "Settings"))
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            ReportReminderManager.schedule(interval: reportReminder)
+        }
     }
 }

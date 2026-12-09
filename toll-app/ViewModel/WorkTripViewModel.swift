@@ -202,6 +202,7 @@ final class WorkTripViewModel: ObservableObject {
         Task { await self.loadTolls() }
         let name = UserDefaults.standard.string(forKey: "driverName") ?? ""
         startLiveActivity(driverName: name)
+        RestAlertManager.schedule()
         persistState()
     }
 
@@ -224,6 +225,7 @@ final class WorkTripViewModel: ObservableObject {
         try? context.save()
 
         endLiveActivity()
+        RestAlertManager.cancel()
         clearPersistedState()
         resetState()
     }
@@ -231,6 +233,7 @@ final class WorkTripViewModel: ObservableObject {
     func pauseTrip() {
         stopTimer()
         cancelCountdown()
+        RestAlertManager.cancel()
         pauseStartTime = Date()
         tripState = .autoPaused
         speedAboveThresholdSeconds = 0
@@ -253,6 +256,7 @@ final class WorkTripViewModel: ObservableObject {
         startTimer()
         startLocationTracking(monitoringForResume: false)
         updateLiveActivity(paused: false)
+        RestAlertManager.schedule()
     }
 
     func cancelAutoResume() {

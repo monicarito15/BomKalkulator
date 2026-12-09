@@ -557,11 +557,13 @@ struct VelgPeriodeSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 32)
+            .padding(.top, 16)
+
+            Spacer()
         }
         .background(Color(colorScheme == .dark ? .black : .systemGroupedBackground).ignoresSafeArea())
         .presentationDetents([.height(320)])
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
         .interactiveDismissDisabled()
     }
 }
